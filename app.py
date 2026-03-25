@@ -1,7 +1,10 @@
-from fastapi import FastAPI as fastapi
-app = fastapi()
+from fastapi import FastAPI
+import pandas as pd
 
-@app.get("/")
-def home():
-    return "Hello, World!"
+app = FastAPI()
+
+@app.get("/data")
+def get_data():
+    df = pd.read_csv("students_complete.csv").fillna("")
+    return df.to_dict(orient="records")
 
